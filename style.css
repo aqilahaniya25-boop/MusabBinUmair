@@ -1,0 +1,270 @@
+/* =========================
+   GLOBAL RESET & FONT
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+}
+
+body {
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #ffdff0, #e8ffe9, #fff7c7);
+  color: #6b6b8f;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  background: linear-gradient(135deg, #b79cff, #ffb7d5, #ffe6a3);
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 8px 30px rgba(180, 150, 255, .35);
+}
+
+/* =========================
+   SLIDE ANIMATIONS
+========================= */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(80px) scale(.98);
+  filter: blur(8px);
+  transition:
+    transform .7s cubic-bezier(.22, 1, .36, 1),
+    opacity .5s ease,
+    filter .5s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  filter: blur(0);
+  z-index: 5;
+}
+
+.slide.exit {
+  opacity: 0;
+  transform: translateX(-60px) scale(.96);
+  filter: blur(6px);
+}
+
+/* =========================
+   COVER BOX
+========================= */
+#cover {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.cover-box {
+  background: rgba(255, 255, 255, .55);
+  backdrop-filter: blur(25px);
+  padding: 55px 40px;
+  border-radius: 34px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(160, 140, 255, .25);
+  animation: fadeZoom 1s ease;
+}
+
+@keyframes fadeZoom {
+  from { opacity: 0; transform: scale(.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.start-btn {
+  margin-top: 25px;
+  padding: 20px;
+  width: 90%;
+  max-width: 380px;
+  border: none;
+  border-radius: 60px;
+  font-size: 22px;
+  background: linear-gradient(135deg, #ffd9ef, #fff3a6);
+  box-shadow: 0 20px 60px rgba(170, 140, 255, .45);
+  cursor: pointer;
+  transition: .35s;
+}
+
+.start-btn:hover { transform: scale(1.06); }
+
+.identity-box {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.identity-box input {
+  width: 90%;
+  max-width: 380px;
+  padding: 14px 18px;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, .65);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px rgba(170, 150, 255, .25);
+  text-align: center;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+#main { padding: 25px; text-align: center; }
+
+.read-box {
+  margin: 20px auto;
+  max-width: 420px;
+  padding: 14px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .7);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 15px 40px rgba(160, 140, 255, .35);
+  animation: floatBox 4s ease-in-out infinite;
+}
+
+@keyframes floatBox {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  display: grid;
+  gap: 18px;
+}
+
+@media(min-width:600px) {
+  .container { grid-template-columns: 1fr 1fr; }
+}
+
+.point {
+  padding: 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .75);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 15px 35px rgba(170, 150, 255, .25);
+  cursor: pointer;
+  transition: .35s;
+  text-align: center;
+}
+
+.point:hover { transform: translateY(-6px) scale(1.03); }
+
+/* =========================
+   DETAIL PAGE
+========================= */
+#detailPage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fff6fb, #eef6ff);
+}
+
+.detail-box {
+  max-width: 500px;
+  background: rgba(255, 255, 255, .8);
+  backdrop-filter: blur(18px);
+  padding: 30px;
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.back-btn {
+  margin-top: 20px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 25px;
+  background: #fff0c2;
+  cursor: pointer;
+}
+
+/* =========================
+   SOUND BUTTON
+========================= */
+.sound-btn {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  padding: 12px 16px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .7);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  z-index: 999;
+}
+
+/* =========================
+   MOON
+========================= */
+.moon {
+  position: fixed;
+  top: 60px;
+  right: 60px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #f3f3f3);
+  box-shadow: 0 0 80px rgba(255,255,255,.9), 0 0 140px rgba(200,180,255,.4);
+}
+
+/* =========================
+   HIKMAH BOX
+========================= */
+.hikmah-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  width: 90%;
+  max-width: 420px;
+  padding: 24px 28px;
+  border-radius: 28px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px rgba(170, 140, 255, 0.35),
+              0 0 30px rgba(255, 215, 0, 0.25);
+  opacity: 0;
+  z-index: 999;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.hikmah-box.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+  animation: hikmahFloat 4s ease-in-out infinite;
+}
+
+.hikmah-box:hover {
+  transform: translate(-50%, -50%) scale(1.03);
+  box-shadow: 0 25px 60px rgba(170, 140, 255, 0.45),
+              0 0 40px rgba(255, 215, 0, 0.35);
+}
+
+@keyframes hikmahFloat {
+  0%,100% { transform: translate(-50%, -50%) translateY(0px) scale(1); }
+  50% { transform: translate(-50%, -50%) translateY(-8px) scale(1.01); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:600px) {
+  .moon { width: 90px; height: 90px; right: 20px; top: 40px; }
+  .hikmah-box { width: 95%; padding: 18px 20px; }
+}
